@@ -75,6 +75,7 @@ O projeto continuará evoluindo com novas funcionalidades para representar um si
 ## Banco de Dados
 
 - PostgreSQL
+- Docker (optional, to start PostgreSQL with Compose)
 
 ## Documentação
 
@@ -147,50 +148,21 @@ O projeto continuará evoluindo com novas funcionalidades para representar um si
 
 ---
 
-# 🏗 Arquitetura
+# Arquitetura Hexagonal
 
-O projeto segue o padrão **Layered Architecture**, promovendo organização, reutilização, baixo acoplamento e separação de responsabilidades.
+O projeto organiza cada contexto de negocio em quatro areas: dominio, aplicacao e adaptadores de entrada e saida. Os controllers continuam expondo os mesmos endpoints e delegam aos casos de uso.
 
-```
-Cliente
-
-    │
-
-    ▼
-
-REST Controller
-
-    │
-
-    ▼
-
-Service
-
-    │
-
-    ▼
-
-Repository
-
-    │
-
-    ▼
-
-PostgreSQL
+```text
+category/ | product/ | customers/
+  domain/model/                 modelos do dominio
+  application/port/in/          casos de uso expostos a entrada
+  application/port/out/         contratos para persistencia e metricas
+  application/service/          regras e orquestracao dos casos de uso
+  adapter/in/web/               controllers REST
+  adapter/out/persistence/      adaptadores e repositorios Spring Data
 ```
 
----
-
-## Organização das Camadas
-
-- Controller
-- Service
-- Repository
-- Entity
-- DTO
-- Exception
-- Config
-- Constants
+O fluxo de entrada e: controller -> caso de uso -> porta de saida -> adaptador de persistencia -> banco de dados. A aplicacao depende de portas, nao dos repositorios Spring Data. As validacoes e os contratos HTTP existentes foram preservados.
 
 ---
 
@@ -219,7 +191,7 @@ src
 Após iniciar a aplicação, acesse:
 
 ```
-http://localhost:8080/swagger-ui/index.html
+http://localhost:8080/swagger
 ```
 
 ---
@@ -231,6 +203,7 @@ http://localhost:8080/swagger-ui/index.html
 - Java 21
 - Maven
 - PostgreSQL
+- Docker (optional, to start PostgreSQL with Compose)
 - Git
 
 ### Clonar o projeto
@@ -247,6 +220,18 @@ cd ecafe-api
 
 ### Executar
 
+Na raiz do repositorio, inicie o PostgreSQL pelo Docker Compose:
+
+```bash
+docker compose -f ecafe-api/docker-compose.yml up -d
+```
+
+Entre no modulo Maven:
+
+```bash
+cd ecafe-api
+```
+
 Linux
 
 ```bash
@@ -259,7 +244,9 @@ Windows
 mvnw.cmd spring-boot:run
 ```
 
----
+Por padrao, a API conecta em `localhost:5432/ecafe` com usuario `postgres` e senha `356132`. Defina `DB_URL`, `DB_USERNAME` e `DB_PASSWORD` no ambiente para usar outros dados.
+
+
 
 # 🗺 Roadmap
 
@@ -368,6 +355,7 @@ Este projeto foi criado para consolidar conhecimentos em:
 - Spring Data JPA
 - Hibernate
 - PostgreSQL
+- Docker (optional, to start PostgreSQL with Compose)
 - APIs REST
 - Arquitetura em Camadas
 - Bean Validation
