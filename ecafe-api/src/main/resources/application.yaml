@@ -9,9 +9,9 @@ spring:
     name: ecafe-api
 
   datasource:
-    url: jdbc:postgresql://172.18.70.30:5432/ecafe
-    username: postgres
-    password: 356132
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ecafe}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:356132}
 
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
