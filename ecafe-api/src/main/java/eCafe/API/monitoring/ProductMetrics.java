@@ -1,11 +1,13 @@
 package eCafe.API.monitoring;
 
+import eCafe.API.product.application.port.out.ProductMetricsPort;
+
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.stereotype.Component;
 
 @Component
-public class ProductMetrics {
+public class ProductMetrics implements ProductMetricsPort {
 
     private final Counter createdCounter;
     private final Counter updateCounter;
