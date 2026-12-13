@@ -9,7 +9,7 @@ import eCafe.API.customers.application.dto.CustomerUpdateRequest;
 import eCafe.API.customers.domain.model.Customer;
 import eCafe.API.customers.application.port.out.CustomerRepository;
 import eCafe.API.customers.application.port.in.CustomerUseCase;
-import eCafe.API.customers.application.port.in.KeycloakService;
+import eCafe.API.customers.application.port.out.KeycloakService;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

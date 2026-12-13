@@ -1,4 +1,4 @@
-package eCafe.API.customers.application.port.in;
+package eCafe.API.customers.application.port.out;
 
 public interface KeycloakService {
 

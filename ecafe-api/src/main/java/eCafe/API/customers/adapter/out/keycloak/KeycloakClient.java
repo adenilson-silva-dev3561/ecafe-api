@@ -1,4 +1,4 @@
-package eCafe.API.customers.application.port.in;
+package eCafe.API.customers.adapter.out.keycloak;
 
 import eCafe.API.customers.application.dto.KeycloakUserRequest;
 import org.springframework.cloud.openfeign.FeignClient;

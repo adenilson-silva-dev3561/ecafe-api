@@ -1,8 +1,7 @@
-package eCafe.API.customers.application.service;
+package eCafe.API.customers.adapter.out.keycloak;
 
 import eCafe.API.customers.application.dto.KeycloakUserRequest;
-import eCafe.API.customers.application.port.in.KeycloakClient;
-import eCafe.API.customers.application.port.in.KeycloakService;
+import eCafe.API.customers.application.port.out.KeycloakService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
